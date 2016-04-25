@@ -60,6 +60,12 @@ CREATE TABLE `wio_struct_node_types` (
 );
 ```
 
+###wio_struct_nodes
+One of main tables in database.    
+Here we hold tree nodes with some main informations about them.   
+For now we keep name of the node with GoogleMaps lat-lng geographical informations.   
+All informations that can easily change should be kept in **node_flags** table.  
+
 ```sql
 CREATE TABLE `wio_struct_nodes` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
