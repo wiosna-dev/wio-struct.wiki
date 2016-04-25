@@ -15,18 +15,19 @@ Organization structures and administrative structure trees will be linked for ea
 Our structures have the tree form. Or they so in 95% of cases. We want to treat them as trees but with possibility of making "hacks".   
 Some trees can split and then join again few levels lower or be linked to other items on the same level.
 
+We are using graph theory model where we have **nodes** and **links** that connecting them.   
+Additionally we store **node_flags** as informations about regions. The informations can be different types as: is region claimed, by whom, is it working, is it sponsored, is it shown on different maps or lists etc.
+
+We also have 3 valueObject-like tables. They have "_types" suffix.
+
+### wio_struct_type
+This is first valueObject-like table.    
+It holds the names of structures kept in our system. It serves as reference to all other tables.    
+0 structure is administrative structure of real world.
+1-... structures are our organizations.
 
 ```sql
-CREATE TABLE `wio_struct_type` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT ,
-  `name` VARCHAR(64) NOT NULL ,
-  `struct_type` VARCHAR(32) NOT NULL ,
-    PRIMARY KEY (`id`)
-);
-```
-
-```sql
-CREATE TABLE `wio_struct_node_type` (
+CREATE TABLE `wio_struct_types` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `name` VARCHAR(64) NOT NULL ,
     `struct_type` VARCHAR(32) NOT NULL ,
@@ -34,8 +35,21 @@ CREATE TABLE `wio_struct_node_type` (
 );
 ```
 
+###who_struct_node_types
+This is second valueObject-like table.
+
+
 ```sql
-CREATE TABLE `wio_struct_node` (
+CREATE TABLE `wio_struct_node_types` (
+    `id` INT(11) NOT NULL AUTO_INCREMENT ,
+    `struct_type_id` INT(11) NOT NULL ,
+    `name` VARCHAR(64) NOT NULL ,
+    PRIMARY KEY (`id`)
+);
+```
+
+```sql
+CREATE TABLE `wio_struct_nodes` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `node_type_id` INT(11) NOT NULL ,
     `name` VARCHAR(64) NOT NULL ,
@@ -46,12 +60,11 @@ CREATE TABLE `wio_struct_node` (
 ```
 
 ```sql
-CREATE TABLE `wio_struct_link` (
+CREATE TABLE `wio_struct_links` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `node_parent_id` INT(11) NOT NULL ,
     `node_children_id` INT(11) NOT NULL ,
     `link_type` INT(3) NOT NULL ,
-    `link_direct` INT(3) NOT NULL ,
     `generated_automaticly` INT(3) NOT NULL ,
     PRIMARY KEY (`id`)
 );
@@ -59,7 +72,7 @@ CREATE TABLE `wio_struct_link` (
 
 
 ```sql
-CREATE TABLE `wio_struct_node_state_type` (
+CREATE TABLE `wio_struct_node_flags_types` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `name` VARCHAR(64) NOT NULL ,
     PRIMARY KEY (`id`)
@@ -67,7 +80,7 @@ CREATE TABLE `wio_struct_node_state_type` (
 ```
 
 ```sql
-CREATE TABLE `wio_struct_node_state` (
+CREATE TABLE `wio_struct_node_flags` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `node_state_type_id` INT(11) NOT NULL ,
     `node_state_data` VARCHAR(255) NOT NULL ,
