@@ -91,13 +91,13 @@ As nodes form the tree-like structure the node_parent_id should be treated as cl
  
 Note: If we have link between 2 nodes from 2 different networks that are on similar level we treat administrative node as closer to root than organization node.
 
-**wio_struct_links - link_type**   
+###wio_struct_links - link_type
 Not all links must be inside the same network. Some links link between networks. We want to mark links that link administrative and organizational networks. We use link_type column, where:
 - 0 - means that this is link inside administrative network
 - 1 - means that this link is inside organization networks (but can also link between them)
 - 2 - means that this link leads form administrative network to some organization network
 
-**wio_struct_links - auto_generated**
+###wio_struct_links - auto_generated
 As tree structures are not easy to search in, we want to generate all not direct links to the node.    
 Links will be created by our module and be marked with 1 in this column.    
 We want to generate all links to not direct ancestors of every node. The additional links should be made for inside network ancestors of node and for administrative tree ancestors of node.
