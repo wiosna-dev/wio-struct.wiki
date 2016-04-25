@@ -2,8 +2,8 @@
 Module should be capable to store multiple data about each node in organization structure.
 
 ##Multiple structure trees
-We want to keep multiple structures in the same database ecosystem.   
-Not all the must be independent.    
+We want to keep multiple structures (aka networks) in the same database ecosystem.   
+Not all the structures must be independent.   
 Some new structure trees could grow in the middle of old ones.    
 Some structures can share some of the nodes.
 
