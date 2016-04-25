@@ -18,31 +18,43 @@ Some trees can split and then join again few levels lower or be linked to other 
 We are using graph theory model where we have **nodes** and **links** that connecting them.   
 Additionally we store **node_flags** as informations about regions. The informations can be different types as: is region claimed, by whom, is it working, is it sponsored, is it shown on different maps or lists etc.
 
-We also have 3 valueObject-like tables. They have "_types" suffix.
+We also have 3 valueObject-like tables.
 
 ### wio_struct_type
 This is first valueObject-like table.    
-It holds the names of structures kept in our system. It serves as reference to all other tables.    
-0 structure is administrative structure of real world.
-1-... structures are our organizations.
+It holds the names of structure networks in our system. It serves as reference to all other tables.    
+0 network is administrative structure of real world.    
+1-... networks are structures of our organizations.
 
 ```sql
-CREATE TABLE `wio_struct_types` (
+CREATE TABLE `wio_struct_networks` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `name` VARCHAR(64) NOT NULL ,
-    `struct_type` VARCHAR(32) NOT NULL ,
     PRIMARY KEY (`id`)
 );
 ```
 
 ###who_struct_node_types
-This is second valueObject-like table.
+This is second valueObject-like table.   
+Here we keep types of our nodes.    
+Node types are network related.
+Examples:
+- Country - Administrative
+- State - Administrative
+- State - Organization 1
+- Region - Administrative
+- Region - Organization 2
+- City - Administrative
+- Area - Organization 1
+- School - Administravice
+- School-Collegium - Organization 2
 
+Every node has one node_type
 
 ```sql
 CREATE TABLE `wio_struct_node_types` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
-    `struct_type_id` INT(11) NOT NULL ,
+    `struct_network_id` INT(11) NOT NULL ,
     `name` VARCHAR(64) NOT NULL ,
     PRIMARY KEY (`id`)
 );
