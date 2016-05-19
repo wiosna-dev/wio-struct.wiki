@@ -60,7 +60,7 @@ Every node has one node_type
 ```sql
 CREATE TABLE `wio_struct_node_types` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
-    `struct_network_id` INT(11) NOT NULL ,
+    `network_id` INT(11) NOT NULL ,
     `name` VARCHAR(64) NOT NULL ,
     PRIMARY KEY (`id`)
 );
@@ -91,44 +91,36 @@ As nodes form the tree-like structure the node_parent_id should be treated as cl
  
 Note: If we have link between 2 nodes from 2 different networks that are on similar level we treat administrative node as closer to root than organization node.
 
-###wio_struct_links - link_type
-Not all links must be inside the same network. Some links link between networks. We want to mark links that link administrative and organizational networks. We use link_type column, where:
-- 0 - means that this is link inside administrative network
-- 1 - means that this link is inside organization networks (but can also link between them)
-- 2 - means that this link leads form administrative network to some organization network
-
 ###wio_struct_links - auto_generated
 As tree structures are not easy to search in, we want to generate all not direct links to the node.    
 Links will be created by our module and be marked with 1 in this column.    
 We want to generate all links to not direct ancestors of every node. The additional links should be made for inside network ancestors of node and for administrative tree ancestors of node.
 
-Note: We don't want to keep the history of changes of **auto_generated** links. We should have some option to recreate all automatic links. If we change any link in database we should remove all deprecated nodes connected to that link and generate a new ones.
 
 ```sql
 CREATE TABLE `wio_struct_links` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `node_parent_id` INT(11) NOT NULL ,
     `node_children_id` INT(11) NOT NULL ,
-    `link_type` INT(3) NOT NULL ,
     `auto_generated` INT(3) NOT NULL ,
     PRIMARY KEY (`id`)
 );
 ```
 
-###wio_struct_node_flag_types
+###wio_struct_flag_types
 This is third valueObject-like table.
 It stores different flag types.
 It serves for wio_struct_node_flags reference.
 
 ```sql
-CREATE TABLE `wio_struct_node_flags_types` (
+CREATE TABLE `wio_struct_flags_types` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `name` VARCHAR(64) NOT NULL ,
     PRIMARY KEY (`id`)
 );
 ```
 
-###wio_struct_node_flags
+###wio_struct_flags
 This table keeps all flags of the node.   
 Every node can have multiple flags and they can be often changed.    
 Every flag has some flat_type and stores some data.    
@@ -138,7 +130,7 @@ Stored data can be different types but it shouldn't have long informations in it
 CREATE TABLE `wio_struct_node_flags` (
     `id` INT(11) NOT NULL AUTO_INCREMENT ,
     `node_id` INT (11) NOT NULL ,
-    `node_flag_type_id` INT(11) NOT NULL ,
+    `flag_type_id` INT(11) NOT NULL ,
     `flag_data` VARCHAR(255) NOT NULL ,
     PRIMARY KEY (`id`)
 );
